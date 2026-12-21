@@ -316,7 +316,10 @@ jobs:
           mkdir -p "dist/$name/docs" "dist/$name/third-party"
           cp "target/$TARGET/release/cr" README.md LICENSE "dist/$name/"
           cp docs/*.md "dist/$name/docs/"
-          cp target/"$TARGET"/release/build/cr-*/out/third-party/* "dist/$name/third-party/"
+          # Cargo names the root package's build-script output build/<name>/<hash>/out,
+          # without the `-<hash>` suffix a dependency's goes by, so `cr-*` never
+          # matched and every release build has failed in this step.
+          cp target/"$TARGET"/release/build/cr/*/out/third-party/* "dist/$name/third-party/"
           cp src/static/tailwindcss-*.LICENSE.txt "dist/$name/third-party/"
           chmod 0755 "dist/$name" "dist/$name/docs" "dist/$name/third-party" "dist/$name/cr"
           chmod 0644 "dist/$name/README.md" "dist/$name/LICENSE" "dist/$name/docs/"*.md "dist/$name/third-party/"*
