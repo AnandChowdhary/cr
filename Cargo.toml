@@ -62,7 +62,7 @@ hmac = "0.13.0"
 # anything. `tests/database_cli.rs` guards that.
 jsonschema = { version = "0.67.0", default-features = false, features = ["idna"] }
 libc = "0.2.190"
-maud = { version = "0.27.0", features = ["axum"] }
+maud = { version = "0.28.0", features = ["axum"] }
 percent-encoding = "2.3.2"
 regex = "1.13.1"
 # Verifies the RS256 signature on a Cloudflare Access assertion. Already in the
